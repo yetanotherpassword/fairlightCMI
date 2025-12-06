@@ -1,0 +1,219 @@
+╔══════════════════════════════════════════════════════════════╗
+║   FAIRLIGHT CMI IIx EMULATOR - WINDOWS SETUP GUIDE           ║
+╚══════════════════════════════════════════════════════════════╝
+
+📋 REQUIREMENTS:
+════════════════
+
+✓ Windows 10 or 11 (64-bit recommended)
+✓ 4GB+ RAM
+✓ 10GB+ disk space
+✓ DirectX 9.0c or newer
+✓ Pre-compiled MAME CMI executable OR build tools
+
+
+🚀 COMPLETE SETUP STEPS:
+════════════════════════
+
+STEP 1 - Get MAME CMI Executable
+─────────────────────────────────
+
+Option A - Download Pre-compiled (EASIEST):
+  1. Go to: https://github.com/davide-ciraolo/mame-cmi2x-fairlight/releases
+  2. Download latest Windows release
+  3. Extract cmi.exe
+  4. Place in: fairlightCMI\windows\cmi.exe
+
+Option B - Compile Yourself:
+  See: https://docs.mamedev.org/initialsetup/compilingmame.html
+  Requires: MinGW-w64 build environment
+
+
+STEP 2 - Get ROM Files
+───────────────────────
+
+1. Create folder: fairlightCMI\windows\roms\
+
+2. Download these ROM files:
+   - cmi2x.zip
+   - cmi_ankbd.zip
+   - cmi_mkbd.zip
+
+3. Sources:
+   - https://gist.github.com/vmartins/c8c3aebce8936402bdf99a30ce1a43e9
+   - Search: "MAME 0.251 ROMs cmi2x"
+
+4. Place ROM .zip files in: fairlightCMI\windows\roms\
+   (Keep as .zip files - don't extract!)
+
+
+STEP 3 - Get Disk Images
+─────────────────────────
+
+1. Download disk image archive:
+   https://dbwbp.com/synthbin/Fairlight%20CMI%20IIx%20Disks%20Image.zip
+
+2. Create folder: C:\Users\Public\fairlight_disks\
+
+3. Extract archive to that folder
+
+4. Then extract IIx_disks.zip inside:
+   C:\Users\Public\fairlight_disks\disks\IMD\IIx_disks.zip
+
+5. You should have:
+   C:\Users\Public\fairlight_disks\
+     disks\
+       IMD\
+         IIx_disks\
+           IIx System Rev 19\
+             SYSV19.IMD
+           IIx Library\
+             STRINGS4.IMD
+             VOICES.IMD
+             (many more...)
+
+
+STEP 4 - Configure Launch Script
+─────────────────────────────────
+
+1. Open: fairlightCMI\windows\launch-fairlight.bat
+
+2. Edit these lines to match your disk locations:
+
+   set SYSTEM_DISK=C:\Users\Public\fairlight_disks\disks\IMD\IIx_disks\IIx System Rev 19\SYSV19.IMD
+   set PRESET_DISK=C:\Users\Public\fairlight_disks\disks\IMD\IIx_disks\IIx Library\STRINGS4.IMD
+
+3. Save the file
+
+
+STEP 5 - Launch Emulator
+─────────────────────────
+
+1. Double-click: launch-fairlight.bat
+
+2. Window opens at 2400x1800 pixels
+
+3. Wait 30-60 seconds for Fairlight to boot
+
+4. Click in window to capture mouse
+
+5. Use Fairlight!
+
+
+═══════════════════════════════════════════════════════════════
+
+📂 FINAL DIRECTORY STRUCTURE:
+═════════════════════════════
+
+fairlightCMI\
+  windows\
+    cmi.exe                    ← MAME executable
+    launch-fairlight.bat       ← Launch script
+    stop-fairlight.bat         ← Stop script
+    README_WINDOWS.md
+    SETUP_WINDOWS.txt          ← This file
+    EXIT_WINDOWS.txt
+    roms\
+      cmi2x.zip               ← ROM files (zipped)
+      cmi_ankbd.zip
+      cmi_mkbd.zip
+
+C:\Users\Public\fairlight_disks\
+  disks\
+    IMD\
+      IIx_disks\
+        IIx System Rev 19\
+          SYSV19.IMD          ← System disk
+        IIx Library\
+          STRINGS4.IMD        ← Preset disks
+          VOICES.IMD
+          BRASS1.IMD
+          (many more...)
+
+
+═══════════════════════════════════════════════════════════════
+
+⌨️ CONTROLS:
+════════════
+
+Fairlight:
+  F1-F5          Function keys
+  Arrow keys     Navigate
+  Enter          Select
+  A-Z, 0-9       Input
+
+MAME:
+  = / -          Volume up/down
+  Click window   Capture mouse
+
+
+═══════════════════════════════════════════════════════════════
+
+🚪 HOW TO EXIT:
+═══════════════
+
+⚠️  ESC and X button DON'T WORK!
+
+Method 1 - Task Manager:
+  1. Press Ctrl+Shift+Esc
+  2. Find cmi.exe
+  3. Right-click → End Task
+
+Method 2 - Stop Script:
+  Double-click: stop-fairlight.bat
+
+Method 3 - Command:
+  taskkill /F /IM cmi.exe
+
+
+💡 TIP: Keep Task Manager open while using emulator!
+
+
+═══════════════════════════════════════════════════════════════
+
+🔧 TROUBLESHOOTING:
+═══════════════════
+
+Problem: "cmi.exe not found"
+Solution: Download from releases page, place in windows\ folder
+
+Problem: "Required files are missing"
+Solution: Check ROM files in roms\ subfolder, keep as .zip
+
+Problem: "Unable to open disk image"
+Solution: Check paths in launch-fairlight.bat match your setup
+
+Problem: Black screen
+Solution: Wait 60 seconds, check system disk path
+
+Problem: Can't exit
+Solution: Ctrl+Shift+Esc → Task Manager → End cmi.exe
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ CHECKLIST:
+═════════════
+
+Before launching, verify:
+
+□ cmi.exe exists in windows\ folder
+□ 3 ROM .zip files in windows\roms\ folder
+□ Disk images extracted to C:\Users\Public\fairlight_disks\
+□ Paths in launch-fairlight.bat are correct
+□ You know how to exit (Ctrl+Shift+Esc)
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 QUICK START (After Setup):
+═════════════════════════════
+
+1. Double-click launch-fairlight.bat
+2. Wait for boot
+3. Click in window
+4. Use Fairlight
+5. Ctrl+Shift+Esc → End cmi.exe when done
+
+
+═══════════════════════════════════════════════════════════════

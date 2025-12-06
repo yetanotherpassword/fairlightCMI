@@ -4,6 +4,8 @@ Complete setup and launch scripts for the Fairlight CMI IIx emulator using MAME.
 
 ## Quick Start
 
+### Linux
+
 ```bash
 # 1. Launch emulator (window opens at 2400x1800)
 ./launch-fairlight.sh
@@ -13,6 +15,13 @@ Complete setup and launch scripts for the Fairlight CMI IIx emulator using MAME.
 ```
 
 **Important:** Keep a second terminal window open to stop the emulator, as ESC and window close don't work.
+
+### Windows
+
+See the [windows/](windows/) directory for Windows-specific scripts and documentation:
+- [windows/README_WINDOWS.md](windows/README_WINDOWS.md) - Complete Windows setup guide
+- [windows/launch-fairlight.bat](windows/launch-fairlight.bat) - Windows launch script
+- [windows/stop-fairlight.bat](windows/stop-fairlight.bat) - Windows stop script
 
 ## What's Included
 

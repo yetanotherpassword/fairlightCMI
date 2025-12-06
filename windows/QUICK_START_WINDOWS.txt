@@ -1,0 +1,108 @@
+╔══════════════════════════════════════════════════════════════╗
+║   FAIRLIGHT CMI IIx - WINDOWS QUICK START                    ║
+╚══════════════════════════════════════════════════════════════╝
+
+🚀 FASTEST WAY TO GET STARTED:
+══════════════════════════════
+
+1. Download cmi.exe → place in windows\ folder
+2. Get 3 ROM .zip files → place in windows\roms\ folder
+3. Extract disk images → C:\Users\Public\fairlight_disks\
+4. Edit launch-fairlight.bat → set disk paths
+5. Double-click launch-fairlight.bat
+
+
+═══════════════════════════════════════════════════════════════
+
+📥 DOWNLOADS NEEDED:
+════════════════════
+
+MAME CMI Executable:
+  https://github.com/davide-ciraolo/mame-cmi2x-fairlight/releases
+  → Download cmi.exe for Windows
+
+ROM Files (3 files):
+  Search: "MAME 0.251 ROMs cmi2x"
+  OR: https://gist.github.com/vmartins/c8c3aebce8936402bdf99a30ce1a43e9
+  → cmi2x.zip, cmi_ankbd.zip, cmi_mkbd.zip
+
+Disk Images:
+  https://dbwbp.com/synthbin/Fairlight%20CMI%20IIx%20Disks%20Image.zip
+
+
+═══════════════════════════════════════════════════════════════
+
+📂 WHERE TO PUT FILES:
+═══════════════════════
+
+fairlightCMI\windows\
+  cmi.exe              ← MAME executable
+  launch-fairlight.bat
+  stop-fairlight.bat
+  roms\
+    cmi2x.zip         ← ROM files (keep as .zip)
+    cmi_ankbd.zip
+    cmi_mkbd.zip
+
+C:\Users\Public\fairlight_disks\
+  (extract disk images here)
+
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ EDIT LAUNCH SCRIPT:
+══════════════════════
+
+Open: launch-fairlight.bat in Notepad
+
+Change these lines:
+  set SYSTEM_DISK=C:\Users\Public\fairlight_disks\...\SYSV19.IMD
+  set PRESET_DISK=C:\Users\Public\fairlight_disks\...\STRINGS4.IMD
+
+To match where you extracted the disk images.
+
+Save and close.
+
+
+═══════════════════════════════════════════════════════════════
+
+▶️ LAUNCH:
+═══════════
+
+Double-click: launch-fairlight.bat
+
+Wait 30-60 seconds for boot.
+
+
+═══════════════════════════════════════════════════════════════
+
+⏹️ EXIT:
+═════════
+
+Press: Ctrl+Shift+Esc
+Find: cmi.exe
+Right-click → End Task
+
+OR double-click: stop-fairlight.bat
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 TIP:
+═══════
+
+Keep Task Manager open while using the emulator!
+Makes exit much easier.
+
+
+═══════════════════════════════════════════════════════════════
+
+📚 MORE HELP:
+═════════════
+
+README_WINDOWS.md     Complete documentation
+SETUP_WINDOWS.txt     Detailed setup guide
+EXIT_WINDOWS.txt      All exit methods
+
+
+═══════════════════════════════════════════════════════════════

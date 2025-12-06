@@ -1,0 +1,172 @@
+╔══════════════════════════════════════════════════════════════╗
+║   HOW TO EXIT FAIRLIGHT CMI EMULATOR (WINDOWS)              ║
+╚══════════════════════════════════════════════════════════════╝
+
+⚠️  IMPORTANT: ESC KEY AND WINDOW CLOSE DON'T WORK!
+═══════════════════════════════════════════════════
+
+You MUST use Task Manager or taskkill command to exit.
+
+
+✅ METHOD 1 - TASK MANAGER (RECOMMENDED):
+═════════════════════════════════════════
+
+1. Press Ctrl+Shift+Esc (opens Task Manager directly)
+   OR
+   Press Ctrl+Alt+Del → Select "Task Manager"
+
+2. In Processes tab, find "cmi.exe"
+
+3. Right-click on cmi.exe
+
+4. Click "End Task"
+
+5. Emulator closes immediately
+
+
+💡 TIP: Keep Task Manager open while running the emulator!
+     Position it on a second monitor or side of screen.
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ METHOD 2 - STOP SCRIPT:
+═════════════════════════
+
+1. Double-click: stop-fairlight.bat
+
+2. Script runs taskkill command
+
+3. Emulator terminates
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ METHOD 3 - COMMAND PROMPT:
+════════════════════════════
+
+1. Press Windows Key + R
+
+2. Type: cmd
+
+3. Press Enter
+
+4. Type: taskkill /F /IM cmi.exe
+
+5. Press Enter
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ METHOD 4 - POWERSHELL:
+════════════════════════
+
+1. Press Windows Key + X
+
+2. Select "Windows PowerShell" or "Terminal"
+
+3. Type: Stop-Process -Name cmi -Force
+
+4. Press Enter
+
+
+═══════════════════════════════════════════════════════════════
+
+🆘 IF COMPLETELY STUCK:
+═══════════════════════
+
+Method A - Security Menu:
+  1. Press Ctrl+Alt+Del
+  2. Choose "Task Manager"
+  3. End cmi.exe process
+
+Method B - Run Dialog:
+  1. Press Windows Key + R
+  2. Type: taskkill /F /IM cmi.exe
+  3. Press Enter
+
+Method C - Restart PC:
+  Only as last resort!
+
+
+═══════════════════════════════════════════════════════════════
+
+⌨️ CREATE KEYBOARD SHORTCUT (AUTOHOTKEY):
+═════════════════════════════════════════
+
+If you have AutoHotkey installed:
+
+1. Create file: kill-fairlight.ahk
+
+2. Add this code:
+   ^!k::  ; Ctrl+Alt+K
+   Run, taskkill /F /IM cmi.exe
+   return
+
+3. Run the .ahk file
+
+4. Now Ctrl+Alt+K kills the emulator anytime!
+
+
+═══════════════════════════════════════════════════════════════
+
+📋 QUICK REFERENCE:
+═══════════════════
+
+Fastest Exit Method:
+  Ctrl+Shift+Esc → Right-click cmi.exe → End Task
+
+Command Line:
+  taskkill /F /IM cmi.exe
+
+PowerShell:
+  Stop-Process -Name cmi -Force
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 BEST PRACTICES:
+══════════════════
+
+BEFORE launching emulator:
+1. Open Task Manager (Ctrl+Shift+Esc)
+2. Position it where you can see it
+3. Leave it open
+4. Launch emulator
+5. Easy to end process when done!
+
+Alternative:
+1. Create desktop shortcut to stop-fairlight.bat
+2. Keep on taskbar
+3. Click when you want to exit
+
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ WHY DOESN'T ESC WORK?
+════════════════════════
+
+The emulator captures all keyboard input for the Fairlight CMI
+interface. ESC is mapped to the Fairlight's ESC key, not to
+exit the emulator.
+
+This is normal MAME behavior - use Task Manager instead.
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ REMEMBER:
+════════════
+
+Always exit via:
+  • Task Manager (Ctrl+Shift+Esc)
+  • stop-fairlight.bat
+  • taskkill command
+
+NEVER try to:
+  • Press ESC (doesn't work)
+  • Click X button (doesn't work)
+  • Alt+F4 (doesn't work)
+
+
+═══════════════════════════════════════════════════════════════
