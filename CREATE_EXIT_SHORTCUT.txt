@@ -1,0 +1,148 @@
+╔══════════════════════════════════════════════════════════════╗
+║   CREATE KEYBOARD SHORTCUT TO EXIT FAIRLIGHT                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+⚠️  PROBLEM: Alt+Tab stops working after resize
+✅  SOLUTION: Create a system-wide keyboard shortcut
+
+
+🔧 SETUP INSTRUCTIONS (Ubuntu/GNOME):
+═════════════════════════════════════
+
+1. Open Settings
+   - Press Super key (Windows key)
+   - Type "Settings"
+   - Press Enter
+
+2. Go to Keyboard settings
+   - Click "Keyboard" in left sidebar
+   - Scroll down to "Keyboard Shortcuts"
+   - Click "View and Customize Shortcuts"
+
+3. Create Custom Shortcut
+   - Scroll to bottom
+   - Click "Custom Shortcuts"
+   - Click the "+" button (Add Shortcut)
+
+4. Enter these details:
+   Name:     Stop Fairlight Emulator
+   Command:  pkill -9 cmi
+   Shortcut: Press Ctrl+Alt+K
+             (or choose your own combination)
+
+5. Click "Add"
+
+
+✅ NOW YOU CAN EXIT ANYTIME:
+════════════════════════════
+
+Just press: Ctrl+Alt+K
+
+Works even when:
+  ✓ Window is resized
+  ✓ Alt+Tab doesn't work
+  ✓ Mouse is captured
+  ✓ Window won't close
+  ✓ Focus is stuck
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 ALTERNATIVE SHORTCUTS (if Ctrl+Alt+K is taken):
+════════════════════════════════════════════════
+
+Try these combinations:
+  - Ctrl+Alt+End
+  - Ctrl+Shift+Esc
+  - Super+K
+  - Ctrl+Alt+Delete (then add another key like K)
+
+
+═══════════════════════════════════════════════════════════════
+
+🔧 FOR KDE/PLASMA:
+═══════════════════
+
+1. System Settings → Shortcuts
+2. Click "Custom Shortcuts"
+3. Edit → New → Global Shortcut → Command/URL
+4. Trigger tab: Set your key combo
+5. Action tab: Command = pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+🔧 FOR XFCE:
+════════════
+
+1. Settings → Keyboard → Application Shortcuts
+2. Click "Add"
+3. Command: pkill -9 cmi
+4. Press your chosen key combination
+
+
+═══════════════════════════════════════════════════════════════
+
+⚡ TEMPORARY WORKAROUND (Until shortcut is setup):
+═══════════════════════════════════════════════
+
+If stuck right now:
+
+METHOD 1 - Force focus switch:
+  1. Press Super key (Windows key)
+  2. This opens Activities/Overview
+  3. Click on Terminal window
+  4. Type: pkill -9 cmi
+
+METHOD 2 - Virtual terminal:
+  1. Press Ctrl+Alt+F3 (switches to text console)
+  2. Login with your username/password
+  3. Type: pkill -9 cmi
+  4. Press Ctrl+Alt+F2 or F7 to return to GUI
+
+METHOD 3 - Super+Tab:
+  Try Super+Tab instead of Alt+Tab
+  (Works on some systems even when Alt+Tab doesn't)
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 BEST PRACTICE AFTER SETUP:
+════════════════════════════
+
+Once keyboard shortcut is created:
+
+1. Launch emulator normally
+2. Use Fairlight (resize if needed)
+3. When done: Press Ctrl+Alt+K (or your shortcut)
+4. Done! No need for terminals or Alt+Tab
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 RECOMMENDED SHORTCUT COMBINATIONS:
+═════════════════════════════════════
+
+Best choices (unlikely to conflict):
+  1. Ctrl+Alt+K          ⭐ Recommended
+  2. Ctrl+Shift+F12
+  3. Super+End
+  4. Ctrl+Alt+Backspace
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ VERIFY IT WORKS:
+═══════════════════
+
+After creating shortcut:
+
+1. Launch emulator: ./launch-fairlight.sh
+2. Let it boot
+3. Press your shortcut key
+4. Emulator should close immediately
+
+If it works - you're all set! 🎉
+
+
+═══════════════════════════════════════════════════════════════

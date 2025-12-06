@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════
+    FAIRLIGHT CMI - EMERGENCY EXIT & MOUSE RELEASE
+═══════════════════════════════════════════════════════════════
+
+🆘 MOUSE IS TRAPPED / CAN'T EXIT:
+──────────────────────────────────
+
+RELEASE MOUSE:
+  Scroll Lock          Release/capture mouse (toggle)
+  Ctrl+Alt             Release mouse (hold both together)
+
+FORCE EXIT:
+  1. Press Scroll Lock to release mouse
+  2. Open terminal (Ctrl+Alt+T)
+  3. Type: pkill -9 cmi
+  4. Press Enter
+
+
+NORMAL EXIT (when mouse is free):
+──────────────────────────────────
+  1. Press Scroll Lock to release mouse first
+  2. Then close window with X button
+  OR
+  1. Scroll Lock to release mouse
+  2. Open terminal
+  3. Type: pkill cmi
+
+
+MAME KEYBOARD SHORTCUTS:
+─────────────────────────
+  Scroll Lock          Toggle mouse capture ON/OFF
+  Esc (tap, not hold)  Show MAME menu
+  Shift+Esc            Exit (if ESC alone doesn't work)
+  F12 then Esc         Sometimes helps release
+
+
+IF NOTHING WORKS:
+─────────────────
+Open a terminal from another workspace:
+  Ctrl+Alt+F2          Switch to terminal 2
+  Login
+  pkill -9 cmi         Kill emulator
+  Ctrl+Alt+F7          Back to GUI
+
+
+LAUNCH WITHOUT MOUSE CAPTURE:
+──────────────────────────────
+Remove the -mouse flag:
+
+cd /home/acampton/fairlightCMI/mame-cmi2x-fairlight
+
+./cmi cmi2x \
+    -window \
+    -nomaximize \
+    -flop1 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx System Rev 19/SYSV19.IMD" \
+    -flop2 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx Library/STRINGS4.IMD" \
+    -video opengl \
+    -sound sdl
+
+(Notice: NO -mouse flag)
+
+
+QUICK COMMANDS:
+───────────────
+Kill emulator from terminal:
+  pkill -9 cmi
+
+Check if running:
+  ps aux | grep cmi
+
+═══════════════════════════════════════════════════════════════

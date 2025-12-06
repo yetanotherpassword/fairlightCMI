@@ -1,0 +1,158 @@
+╔══════════════════════════════════════════════════════════════╗
+║     FAIRLIGHT CMI IIx EMULATOR - START HERE                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+🚀 QUICK START:
+═══════════════
+
+1. Open TWO terminal windows
+
+2. Terminal 1 - Launch emulator:
+   cd /home/acampton/fairlightCMI
+   ./launch-fairlight.sh
+
+3. Terminal 2 - Keep open for stopping:
+   (Leave this ready - you'll use it to exit)
+
+4. When done, in Terminal 2 type:
+   ./stop-fairlight.sh
+   OR
+   pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT: HOW TO EXIT
+──────────────────────────
+
+ESC key and window close DON'T WORK!
+
+✅ TO EXIT, you MUST use terminal:
+   ./stop-fairlight.sh
+   OR
+   pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+📂 FILES YOU NEED TO KNOW:
+──────────────────────────
+
+./launch-fairlight.sh     Launch the emulator
+./stop-fairlight.sh       Stop the emulator (use this to exit!)
+HOW_TO_EXIT.txt          Detailed exit instructions
+MOUSE_CONTROL.txt        How to use mouse/light pen
+SIMPLE_EXIT.txt          More exit methods
+
+
+═══════════════════════════════════════════════════════════════
+
+🎮 USING THE EMULATOR:
+──────────────────────
+
+Wait 30-60 seconds for Fairlight to boot
+
+Keyboard controls:
+  F1-F5          Fairlight function keys
+  Arrow keys     Navigate
+  Enter          Select
+  A-Z, 0-9       Data entry
+
+Mouse/Light Pen:
+  F11 or Insert  Toggle mouse capture on/off
+  (Start with mouse OFF, press F11 to enable)
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 RECOMMENDED WORKFLOW:
+────────────────────────
+
+Terminal setup:
+┌─────────────────────┐  ┌─────────────────────┐
+│ Terminal 1          │  │ Terminal 2          │
+│ Run emulator here   │  │ Keep open for exit  │
+│                     │  │                     │
+│ ./launch-fairlight  │  │ Ready to run:       │
+│                     │  │ ./stop-fairlight.sh │
+└─────────────────────┘  └─────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+
+🆘 IF IT'S STUCK / WON'T RESPOND:
+─────────────────────────────────
+
+Any terminal:
+  pkill -9 cmi
+
+Or use System Monitor:
+  Ctrl+Esc → Search "System Monitor"
+  → Find "cmi" → End Process
+
+
+═══════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+─────────────────
+
+HOW_TO_EXIT.txt       - All exit methods
+MOUSE_CONTROL.txt     - Mouse/light pen usage
+CONTROLS.txt          - Complete keyboard reference
+SIMPLE_EXIT.txt       - Easy exit guide
+EMERGENCY_EXIT.txt    - Emergency procedures
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ COMPLETE SETUP (If starting fresh):
+──────────────────────────────────────
+
+1. Check everything is ready:
+   ls -lh mame-cmi2x-fairlight/cmi
+   (Should show ~65M executable)
+
+2. Open two terminals
+
+3. Terminal 1:
+   cd /home/acampton/fairlightCMI
+   ./launch-fairlight.sh
+
+4. Wait for Fairlight boot screen
+
+5. Use emulator with keyboard
+
+6. When done, Terminal 2:
+   cd /home/acampton/fairlightCMI
+   ./stop-fairlight.sh
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 ONE-LINERS:
+──────────────
+
+Launch:
+  cd /home/acampton/fairlightCMI && ./launch-fairlight.sh
+
+Stop:
+  /home/acampton/fairlightCMI/stop-fairlight.sh
+
+Kill immediately:
+  pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+⌨️  CREATE KEYBOARD SHORTCUT (Optional):
+────────────────────────────────────────
+
+Settings → Keyboard → Custom Shortcuts:
+  Name: Stop Fairlight
+  Command: pkill -9 cmi
+  Key: Ctrl+Alt+K
+
+Now Ctrl+Alt+K will stop the emulator anytime!
+
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,84 @@
+════════════════════════════════════════════════════════════════
+  HOW TO RUN FAIRLIGHT CMI IN WINDOWED MODE
+════════════════════════════════════════════════════════════════
+
+OPTION 1: Use the launch script (EASIEST)
+──────────────────────────────────────────
+cd /home/acampton/fairlightCMI
+./launch-fairlight.sh
+
+This will launch in a window by default.
+
+
+OPTION 2: Manual command with window options
+─────────────────────────────────────────────
+cd /home/acampton/fairlightCMI/mame-cmi2x-fairlight
+
+./cmi cmi2x \
+    -window \
+    -nomaximize \
+    -mouse \
+    -flop1 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx System Rev 19/SYSV19.IMD" \
+    -flop2 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx Library/STRINGS4.IMD" \
+    -video opengl \
+    -sound sdl
+
+
+OPTION 3: With specific window size
+────────────────────────────────────
+./cmi cmi2x \
+    -window \
+    -resolution 1024x768 \
+    [other options as above]
+
+
+HOW TO EXIT:
+────────────
+Method 1: Hold ESC key for 2-3 seconds (most reliable)
+Method 2: Alt+F4 (standard Linux window close)
+Method 3: Press Tab → File Manager → Exit
+
+
+WINDOW OPTIONS:
+───────────────
+-window              Run in window (not fullscreen)
+-nomaximize          Don't maximize window on startup
+-resolution WxH      Set specific resolution (e.g., 1280x960)
+-keepaspect          Maintain aspect ratio
+
+While running:
+  Alt+Enter          Toggle fullscreen/windowed
+  Ctrl+ -            Make window smaller
+  Ctrl+ =            Make window larger
+
+
+AVAILABLE PRESET DISKS:
+───────────────────────
+~/fairlight_disks/disks/IMD/IIx_disks/IIx Library/
+
+ANASYNTH.IMD    ANIMALS.IMD     BASSES.IMD
+BELLS.IMD       BRASS1.IMD      BRASS2.IMD
+CHORAL.IMD      CYMBALS.IMD     DRUMS.IMD
+EFFECTS1.IMD    EFFECTS2.IMD    EFFECTS3.IMD
+STRINGS2.IMD    STRINGS3.IMD    STRINGS4.IMD
+VOICES.IMD      WOODWIND.IMD    ...and many more
+
+
+TO CHANGE PRESET DISKS WHILE RUNNING:
+──────────────────────────────────────
+1. Press Tab
+2. Navigate to "Tape Control"
+3. Select "flop2: (floppy 2)"
+4. Select "Load..."
+5. Browse to new disk
+6. Press Enter
+7. Press Tab to close menu
+
+
+FULL COMMAND LINE OPTIONS:
+───────────────────────────
+./cmi --help                 Show all options
+./cmi --listmidi             List MIDI devices
+./cmi cmi2x --help           Show CMI-specific options
+
+════════════════════════════════════════════════════════════════

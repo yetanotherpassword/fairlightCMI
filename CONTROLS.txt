@@ -1,0 +1,121 @@
+═══════════════════════════════════════════════════════════════
+    FAIRLIGHT CMI IIx EMULATOR - KEYBOARD CONTROLS
+═══════════════════════════════════════════════════════════════
+
+HOW TO EXIT:
+────────────
+  • Hold ESC key for 2-3 seconds = Exit emulator
+  • Alt+F4                       = Close window (Linux standard)
+  • Press Tab → File Manager → Exit
+
+MAME SYSTEM CONTROLS:
+─────────────────────
+  Tab             Open MAME menu (navigate with arrow keys, Enter)
+  F3              Reset emulator
+  F12             Take screenshot (saved to snap/ folder)
+  P               Pause emulation
+  Shift+P         Fast forward
+  F10             Throttle toggle (run as fast as possible)
+  F8              Decrease frame skip
+  F9              Increase frame skip
+
+WINDOW CONTROLS:
+────────────────
+  Alt+Enter       Toggle fullscreen/windowed mode
+  F11             Toggle fullscreen
+  Ctrl + -        Decrease window scale
+  Ctrl + =        Increase window scale
+
+FAIRLIGHT CMI CONTROLS:
+───────────────────────
+  F1              HOME button
+  F2              SET button
+  F3              ADD button
+  F4              SUB button
+  F5              CLEAR button
+
+  Arrow Keys      Navigation (up/down/left/right)
+  Enter           RETURN
+  ESC             ESC key
+  Backspace       Backspace
+  Space           Space
+
+  A-Z, 0-9        Alphanumeric keyboard
+  . , : / ; etc.  Punctuation keys
+
+MOUSE:
+──────
+  Mouse           Use to click on Fairlight's light pen interface
+
+CHANGE DISKS:
+─────────────
+  1. Press Tab to open MAME menu
+  2. Select "Tape Control"
+  3. Select "flop2: (floppy 2)"
+  4. Select "Load..."
+  5. Navigate to new disk image
+  6. Press Enter to load
+  7. Press Tab to close menu
+
+AUDIO CONTROLS:
+───────────────
+  - (minus)       Decrease volume
+  = (equals)      Increase volume
+
+  In MAME menu:
+  Tab → Slider Controls → Master Volume
+
+LAUNCH COMMANDS:
+────────────────
+  Windowed mode:
+    ./launch-fairlight.sh
+
+  Fullscreen mode:
+    cd mame-cmi2x-fairlight
+    ./cmi cmi2x -mouse -flop1 "<system-disk>" -flop2 "<preset-disk>"
+
+  With specific resolution:
+    ./cmi cmi2x -window -resolution 1280x960 [other options]
+
+DISK LOCATIONS:
+───────────────
+  System disks:
+    ~/fairlight_disks/disks/IMD/IIx_disks/IIx System Rev 19/
+
+  Preset/Library disks:
+    ~/fairlight_disks/disks/IMD/IIx_disks/IIx Library/
+
+USEFUL MAME MENU OPTIONS:
+──────────────────────────
+  Tab → Video Options     = Change rendering, filters, etc.
+  Tab → Slider Controls   = Adjust volume, brightness, etc.
+  Tab → Input Settings    = Remap keyboard/controls
+  Tab → Tape Control      = Change floppy disks
+  Tab → File Manager      = Save state, load state, exit
+
+TIPS:
+─────
+  • The system takes 30-60 seconds to boot from disk
+  • Wait for the Fairlight boot screen before interacting
+  • Use mouse for light pen functions
+  • Save your work frequently using Fairlight's SAVE function
+  • You can change preset disks while running without restarting
+
+TROUBLESHOOTING:
+────────────────
+  Emulator won't exit?
+    → Hold ESC longer (3-5 seconds)
+    → Press Alt+F4
+    → Use system kill command: pkill cmi
+
+  Black screen?
+    → Wait 30-60 seconds for boot
+    → Check system disk is loaded in flop1
+    → Press Tab to see MAME menu
+
+  No sound?
+    → Check volume with = key
+    → Tab → Slider Controls → Master Volume
+    → Check system audio: speaker-test -t wav -c 2
+
+═══════════════════════════════════════════════════════════════

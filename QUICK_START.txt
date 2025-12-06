@@ -1,0 +1,116 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                FAIRLIGHT CMI IIx EMULATOR - QUICK START                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FASTEST WAY TO GET STARTED                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Open terminal in this directory:
+     cd /home/acampton/fairlightCMI
+
+  2. Run the automated setup script:
+     ./fairlight-setup.sh --auto
+
+  3. Wait for compilation (5-15 minutes)
+
+  4. Select disks when prompted and enjoy!
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ALREADY SETUP? QUICK LAUNCH                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ./fairlight-setup.sh --quick
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ INTERACTIVE MENU (RECOMMENDED)                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ./fairlight-setup.sh
+
+  Options:
+    1 - Full setup (everything)
+    2 - Compile only
+    3 - Launch with disk selection
+    4 - List available disks
+    5 - Check MIDI devices
+    6 - Quick launch (default)
+    7 - Exit
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ KEYBOARD CONTROLS IN EMULATOR                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Fairlight Controls:
+    F1        = Home
+    F2        = Set
+    F3        = Add
+    F4        = Sub
+    F5        = Clear
+    ESC       = ESC
+    Arrows    = Navigation
+    Enter     = Return
+    A-Z, 0-9  = Normal typing
+
+  MAME Controls:
+    Tab         = Open menu
+    F3          = Reset
+    F12         = Screenshot
+    ESC (hold)  = Exit
+    ~           = Toggle throttle
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FILES & DOCUMENTATION                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  fairlight-setup.sh     - Main automated script (USE THIS!)
+  README_USAGE.md        - Complete user guide
+  SETUP_PROCEDURE.md     - Detailed manual setup instructions
+  QUICK_START.txt        - This file
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Black screen on start:
+    → Wait 30-60 seconds for boot
+    → Ensure system disk (SYSV19.IMD) is in floppy 1
+
+  Can't find ROMs:
+    → Run: ./fairlight-setup.sh
+    → Select option 1 (Full Setup)
+
+  Compilation fails:
+    → Install dependencies:
+      sudo apt-get install -y build-essential libsdl2-dev
+
+  No sound:
+    → Check: speaker-test -t wav -c 2
+    → Try different sound driver in MAME menu
+
+  Want to change disks:
+    → Press Tab → Tape Control → Select flop2 → Eject → Load
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ WHAT IS THIS?                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  The Fairlight CMI (Computer Musical Instrument) was a revolutionary digital
+  synthesizer and sampler from the early 1980s. It cost over $20,000 and was
+  used by Peter Gabriel, Kate Bush, Herbie Hancock, and many others.
+
+  This is a MAME emulation of the Fairlight CMI IIx model, allowing you to
+  experience this historic instrument on your modern computer.
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ GETTING HELP                                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Read: README_USAGE.md (comprehensive guide)
+  Read: SETUP_PROCEDURE.md (detailed manual setup)
+  Web:  https://github.com/davide-ciraolo/mame-cmi2x-fairlight
+  Web:  https://docs.mamedev.org/
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  Ready to start? Run: ./fairlight-setup.sh --auto                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝

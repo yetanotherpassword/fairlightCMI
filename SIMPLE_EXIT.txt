@@ -1,0 +1,95 @@
+═══════════════════════════════════════════════════════════════
+    SIMPLE EXIT GUIDE - NO SCROLL LOCK NEEDED
+═══════════════════════════════════════════════════════════════
+
+🚪 HOW TO EXIT (EASY WAYS):
+────────────────────────────
+
+METHOD 1 - ESC Key (Easiest):
+  Just press ESC once → This opens MAME menu → Select Exit
+
+METHOD 2 - Force Kill from Terminal:
+  1. Open new terminal (Ctrl+Alt+T)
+  2. Type: pkill -9 cmi
+  3. Press Enter
+
+METHOD 3 - Close Window:
+  If mouse is not captured, just click X on window
+
+
+🖱️ IF MOUSE IS STUCK:
+─────────────────────
+
+NO SCROLL LOCK? Try these alternatives:
+
+1. Press ESC key - Opens menu, might release mouse
+2. Press Tab key - Opens menu
+3. Try Ctrl+Alt+L - Some systems use this
+4. Use keyboard only:
+   - Press Tab to open MAME menu
+   - Use arrow keys to navigate
+   - Press Enter on "Exit"
+
+EMERGENCY - Mouse completely stuck:
+  1. Switch to another workspace: Ctrl+Alt+Arrow
+  2. Open terminal: Ctrl+Alt+T
+  3. Type: pkill -9 cmi
+  4. Press Enter
+
+
+⚡ QUICK KILL COMMANDS:
+──────────────────────
+
+From any terminal:
+  pkill -9 cmi          Force stop immediately
+  killall cmi           Stop gracefully
+
+Check if it's running:
+  ps aux | grep cmi
+
+
+🎮 BETTER LAUNCH (Mouse won't get stuck):
+──────────────────────────────────────────
+
+The launch script has been updated with -ui_active flag
+which makes MAME UI more accessible and easier to exit.
+
+Just run:
+  cd /home/acampton/fairlightCMI
+  ./launch-fairlight.sh
+
+
+💡 TIPS:
+────────
+- The -ui_active flag makes the UI overlay always accessible
+- You can now use Tab or ESC reliably to exit
+- No Scroll Lock key needed!
+- Mouse capture is disabled by default
+
+
+📝 MANUAL COMMAND (if script doesn't work):
+───────────────────────────────────────────
+
+cd /home/acampton/fairlightCMI/mame-cmi2x-fairlight
+
+./cmi cmi2x \
+    -window \
+    -nomaximize \
+    -ui_active \
+    -flop1 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx System Rev 19/SYSV19.IMD" \
+    -flop2 "/home/acampton/fairlight_disks/disks/IMD/IIx_disks/IIx Library/STRINGS4.IMD"
+
+
+🆘 IF NOTHING WORKS:
+────────────────────
+
+1. Press Ctrl+Alt+F2 (switch to text console)
+2. Login with your username/password
+3. Type: pkill -9 cmi
+4. Press Ctrl+Alt+F7 (back to GUI)
+
+OR
+
+Restart your system (only as last resort)
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,190 @@
+╔══════════════════════════════════════════════════════════════╗
+║   FAIRLIGHT CMI IIx - WORKING SETUP (FINAL)                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+✅ THIS VERSION WORKS:
+═══════════════════════
+
+✓ Mouse captures when you click in window
+✓ Mouse works for Fairlight light pen
+✓ Exit with Alt+Tab + terminal command
+
+
+🚀 COMPLETE WORKFLOW:
+═════════════════════
+
+STEP 1 - Setup terminals FIRST
+  Open TWO terminal windows side-by-side
+
+  Terminal 1:
+    cd /home/acampton/fairlightCMI
+    # Ready to run launch script
+
+  Terminal 2:
+    cd /home/acampton/fairlightCMI
+    # Keep this ready for exit command
+
+
+STEP 2 - Launch emulator
+  In Terminal 1:
+    ./launch-fairlight.sh
+
+
+STEP 3 - Use the emulator
+  - Wait 30-60 seconds for boot
+  - Click IN the emulator window
+  - Mouse is now captured for light pen use
+  - Use Fairlight interface
+
+
+STEP 4 - Exit when done
+  1. Press Alt+Tab to switch away from emulator
+  2. Click on Terminal 2
+  3. Type: ./stop-fairlight.sh
+  4. Press Enter
+
+  OR quick command in Terminal 2:
+    pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+🖱️ MOUSE BEHAVIOR:
+═══════════════════
+
+Before clicking in window:
+  ✓ Mouse is free
+  ✓ Can move between windows normally
+
+After clicking in window:
+  ✓ Mouse captured for Fairlight use
+  ✓ Works as light pen
+  ✓ Can't leave window
+
+To release mouse:
+  ✓ Alt+Tab to another window
+  ✓ Then can use terminal to exit
+
+
+═══════════════════════════════════════════════════════════════
+
+🚪 EXIT PROCEDURE:
+══════════════════
+
+**WORKING METHOD:**
+
+1. Alt+Tab away from emulator window
+2. Click on Terminal 2
+3. Run: ./stop-fairlight.sh
+
+OR in any terminal:
+  pkill -9 cmi
+
+
+**Why this works:**
+- Alt+Tab releases focus from emulator
+- Then terminal commands work normally
+- Clean exit
+
+
+═══════════════════════════════════════════════════════════════
+
+⌨️ KEYBOARD CONTROLS:
+═════════════════════
+
+Fairlight functions:
+  F1              HOME
+  F2              SET
+  F3              ADD
+  F4              SUB
+  F5              CLEAR
+
+Navigation:
+  Arrow keys      Navigate
+  Enter           Select/Return
+  Backspace       Delete
+
+Data entry:
+  A-Z, 0-9        Alphanumeric input
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 PRO TIPS:
+════════════
+
+1. Always open terminals BEFORE launching
+2. Position windows so you can see terminal
+3. Keep Terminal 2 visible for quick exit
+4. Use Alt+Tab to switch away if needed
+5. Bookmark ./stop-fairlight.sh command
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 VISUAL SETUP:
+════════════════
+
+Arrange your screen like this:
+
+┌─────────────────────┐  ┌─────────────────────┐
+│                     │  │ Terminal 2          │
+│                     │  │                     │
+│   EMULATOR          │  │ Commands:           │
+│   WINDOW            │  │ ./stop-fairlight.sh │
+│                     │  │ pkill -9 cmi        │
+│   (Click to         │  │                     │
+│    capture mouse)   │  │ (Keep visible!)     │
+│                     │  │                     │
+└─────────────────────┘  └─────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+
+⚡ QUICK REFERENCE:
+═══════════════════
+
+Launch:
+  Terminal 1: ./launch-fairlight.sh
+
+Use:
+  Click in window to capture mouse
+  Use Fairlight normally
+
+Exit:
+  Alt+Tab → Terminal 2 → ./stop-fairlight.sh
+
+Emergency exit:
+  Alt+Tab → Any terminal → pkill -9 cmi
+
+
+═══════════════════════════════════════════════════════════════
+
+🔧 ONE-TIME SETUP (Optional):
+═════════════════════════════
+
+Create keyboard shortcut for emergency exit:
+
+Ubuntu Settings → Keyboard → Keyboard Shortcuts:
+  Name: Emergency Stop Fairlight
+  Command: pkill -9 cmi
+  Shortcut: Ctrl+Alt+K
+
+Now you can exit from anywhere with Ctrl+Alt+K!
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ SUMMARY - WHAT WORKS:
+═════════════════════════
+
+✓ Windowed mode (not fullscreen)
+✓ Mouse captures when you click in window
+✓ Mouse works for light pen
+✓ All keyboard controls work
+✓ Exit via Alt+Tab + terminal command
+✓ Stable and usable
+
+This is the working configuration!
+
+═══════════════════════════════════════════════════════════════

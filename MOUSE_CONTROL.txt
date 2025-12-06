@@ -1,0 +1,105 @@
+═══════════════════════════════════════════════════════════════
+    FAIRLIGHT CMI - MOUSE CONTROL GUIDE
+═══════════════════════════════════════════════════════════════
+
+🖱️ HOW MOUSE WORKS:
+────────────────────
+
+The emulator starts with mouse DISABLED for safety.
+The Fairlight CMI uses mouse as a "light pen" for its interface.
+
+
+TO ENABLE MOUSE IN EMULATOR:
+─────────────────────────────
+Press F11 or Insert key = Captures mouse for Fairlight use
+
+TO RELEASE MOUSE:
+─────────────────
+Press F11 or Insert key again = Releases mouse back to desktop
+
+
+🎯 USING THE FAIRLIGHT LIGHT PEN:
+──────────────────────────────────
+
+1. Launch emulator (mouse is free)
+2. Press F11 or Insert to capture mouse
+3. Now mouse acts as Fairlight's light pen
+4. Click on Fairlight's screen interface
+5. Press F11 or Insert to release mouse when done
+
+
+⌨️ KEYBOARD ALTERNATIVES (No mouse needed):
+────────────────────────────────────────────
+
+The Fairlight can be operated entirely with keyboard:
+- Arrow keys for navigation
+- Enter for selection
+- F1-F5 for function keys (Home, Set, Add, Sub, Clear)
+- A-Z, 0-9 for data entry
+- Tab for MAME menu
+
+
+🚪 SAFE EXIT PROCEDURE:
+───────────────────────
+
+1. If mouse is captured, press F11 or Insert first
+2. Then press Esc to exit
+   OR close window with X button
+
+Emergency: pkill -9 cmi from terminal
+
+
+📋 QUICK REFERENCE:
+───────────────────
+
+| Action | Key |
+|--------|-----|
+| Capture/Release Mouse | F11 or Insert |
+| Exit | Esc |
+| MAME Menu | Tab |
+| Emergency Kill | Terminal: pkill -9 cmi |
+
+
+💡 WHY THIS IS BETTER:
+──────────────────────
+
+✓ Mouse is OFF by default (safe)
+✓ Enable mouse only when you need it (F11/Insert)
+✓ Easy to release mouse (F11/Insert again)
+✓ Can still exit easily (Esc or close window)
+✓ No Scroll Lock key required
+
+
+🎮 TYPICAL WORKFLOW:
+────────────────────
+
+1. Launch: ./launch-fairlight.sh
+2. Wait for Fairlight to boot (30-60 seconds)
+3. Use keyboard to navigate Fairlight menus
+4. If you need light pen: Press F11 to capture mouse
+5. Use mouse on Fairlight screen
+6. When done: Press F11 to release mouse
+7. Exit: Press Esc or close window
+
+
+⚠️ IF MOUSE GETS STUCK:
+────────────────────────
+
+Shouldn't happen with -nomouse flag, but if it does:
+
+1. Try F11 or Insert key
+2. Try pressing Tab (opens menu, might help)
+3. Open terminal (Ctrl+Alt+T) and run: pkill -9 cmi
+
+
+🔧 TECHNICAL DETAILS:
+─────────────────────
+
+The -nomouse flag means:
+- Mouse capture is OFF by default
+- You manually enable/disable with F11 or Insert
+- Much safer and easier to control
+- No automatic mouse capture on window focus
+
+
+═══════════════════════════════════════════════════════════════

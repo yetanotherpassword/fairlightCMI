@@ -1,0 +1,127 @@
+╔══════════════════════════════════════════════════════════════╗
+║   EMERGENCY FIXES - WHEN ALT+TAB DOESN'T WORK                ║
+╚══════════════════════════════════════════════════════════════╝
+
+🆘 IF YOU'RE STUCK RIGHT NOW:
+═════════════════════════════
+
+METHOD 1 - Super Key (Usually works):
+  1. Press Super key (Windows key)
+  2. Opens Activities/Dash
+  3. Click on Terminal window
+  4. Type: pkill -9 cmi
+
+METHOD 2 - Super+Tab:
+  Try Super+Tab (instead of Alt+Tab)
+  This often works when Alt+Tab doesn't
+
+METHOD 3 - Right-click taskbar:
+  1. Right-click on terminal in taskbar/dock
+  2. Click on terminal window
+  3. Type: pkill -9 cmi
+
+METHOD 4 - Text console (Always works):
+  1. Press Ctrl+Alt+F3
+  2. Login (username/password)
+  3. Type: pkill -9 cmi
+  4. Press Ctrl+Alt+F2 to return to GUI
+
+METHOD 5 - System Monitor:
+  1. Press Ctrl+Esc (or Super key)
+  2. Search "System Monitor"
+  3. Find "cmi" process
+  4. Click End Process
+
+
+═══════════════════════════════════════════════════════════════
+
+🔧 PREVENT THIS ISSUE - CREATE KEYBOARD SHORTCUT:
+═════════════════════════════════════════════════
+
+The BEST solution is a system-wide keyboard shortcut:
+
+Ubuntu/GNOME:
+  Settings → Keyboard → Shortcuts → Custom Shortcuts
+  Name: Stop Fairlight
+  Command: pkill -9 cmi
+  Shortcut: Ctrl+Alt+K
+
+See CREATE_EXIT_SHORTCUT.txt for detailed instructions.
+
+
+═══════════════════════════════════════════════════════════════
+
+⚠️  WHY ALT+TAB STOPS WORKING:
+══════════════════════════════
+
+After resizing, the window manager sometimes:
+  - Locks focus to the window
+  - Captures all keyboard input
+  - Prevents window switching
+
+This is a known MAME behavior with some window managers.
+
+
+═══════════════════════════════════════════════════════════════
+
+💡 WORKAROUNDS FOR DIFFERENT DESKTOP ENVIRONMENTS:
+═══════════════════════════════════════════════════
+
+GNOME/Ubuntu:
+  - Super key → Click terminal
+  - Super+Tab (works better than Alt+Tab)
+
+KDE Plasma:
+  - Ctrl+Esc (opens app menu)
+  - Meta+Tab
+
+XFCE:
+  - Super+Tab
+  - Ctrl+Alt+D (show desktop)
+
+Cinnamon:
+  - Super key → Click terminal
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 RECOMMENDED: DON'T RESIZE THE WINDOW
+═════════════════════════════════════
+
+To avoid focus issues:
+  ✓ Leave window at default size
+  ✓ Don't maximize
+  ✓ Don't manually resize
+  ✓ This keeps Alt+Tab working
+
+The -nomaximize flag prevents auto-maximizing, but manual
+resize can still cause issues.
+
+
+═══════════════════════════════════════════════════════════════
+
+⚡ QUICK REFERENCE - ESCAPE METHODS:
+════════════════════════════════════
+
+When stuck (in order of likelihood to work):
+
+1. Super key → Click terminal → pkill -9 cmi
+2. Super+Tab → Select terminal → pkill -9 cmi
+3. Ctrl+Alt+F3 → Login → pkill -9 cmi → Ctrl+Alt+F2
+4. Keyboard shortcut (if you set one up)
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ PERMANENT SOLUTION:
+══════════════════════
+
+Setup keyboard shortcut once, never worry again:
+  Ctrl+Alt+K = pkill -9 cmi
+
+See CREATE_EXIT_SHORTCUT.txt for step-by-step instructions.
+
+This works even when EVERYTHING else fails! 🎉
+
+
+═══════════════════════════════════════════════════════════════

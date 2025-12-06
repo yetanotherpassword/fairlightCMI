@@ -1,0 +1,25 @@
+# MAME build artifacts
+mame-cmi2x-fairlight/obj/
+mame-cmi2x-fairlight/build/
+mame-cmi2x-fairlight/*.o
+mame-cmi2x-fairlight/*.a
+mame-cmi2x-fairlight/cmi
+
+# Disk images (large files)
+*.IMD
+*.zip
+Fairlight CMI IIx Disks Image.zip
+mame251_roms/
+fairlight_disks/
+
+# Downloaded files
+archive.org/
+cmi2x/
+cmi_ankbd/
+cmi_mkbd/
+
+# Build logs
+/tmp/fairlight_compile.log
+
+# IDE
+.vscode/

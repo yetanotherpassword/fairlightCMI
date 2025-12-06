@@ -1,0 +1,91 @@
+╔══════════════════════════════════════════════════════════════╗
+║         HOW TO EXIT FAIRLIGHT CMI EMULATOR                   ║
+╚══════════════════════════════════════════════════════════════╝
+
+⚠️  ESC KEY DOESN'T WORK - It's captured by Fairlight
+⚠️  Window close button may not work either
+
+
+✅ EASIEST WAY TO EXIT:
+═══════════════════════
+
+OPTION 1 - Use the stop script (RECOMMENDED):
+  1. Open a NEW terminal (Ctrl+Alt+T)
+  2. cd /home/acampton/fairlightCMI
+  3. ./stop-fairlight.sh
+
+OR in one command:
+  /home/acampton/fairlightCMI/stop-fairlight.sh
+
+
+OPTION 2 - Kill command directly:
+  1. Open terminal (Ctrl+Alt+T)
+  2. Type: pkill -9 cmi
+  3. Press Enter
+
+
+OPTION 3 - System monitor:
+  1. Press Ctrl+Esc (opens app menu)
+  2. Search for "System Monitor"
+  3. Find "cmi" process
+  4. Click "End Process"
+
+
+OPTION 4 - From another workspace:
+  1. Press Ctrl+Alt+Right Arrow (switch workspace)
+  2. Open terminal: Ctrl+Alt+T
+  3. Type: pkill -9 cmi
+
+
+OPTION 5 - Alt+SysRq (emergency):
+  Hold Alt and type: SysRq, then k
+  (SysRq is usually Print Screen key)
+
+
+═════════════════════════════════════════════════════════════
+
+💡 BEST PRACTICE:
+─────────────────
+
+Keep a terminal window open BEFORE launching:
+
+Terminal 1:
+  cd /home/acampton/fairlightCMI
+  ./launch-fairlight.sh
+
+Terminal 2 (keep this open):
+  # When you want to exit, just run:
+  pkill -9 cmi
+
+
+═════════════════════════════════════════════════════════════
+
+🎯 QUICK REFERENCE:
+───────────────────
+
+To exit emulator:
+  pkill -9 cmi
+
+To stop it safely:
+  /home/acampton/fairlightCMI/stop-fairlight.sh
+
+To check if it's running:
+  ps aux | grep cmi
+
+
+═════════════════════════════════════════════════════════════
+
+⚡ CREATE A KEYBOARD SHORTCUT:
+──────────────────────────────
+
+Ubuntu/GNOME:
+  1. Settings → Keyboard → Custom Shortcuts
+  2. Add new shortcut
+  3. Name: "Stop Fairlight"
+  4. Command: pkill -9 cmi
+  5. Shortcut: Ctrl+Alt+K (or your choice)
+
+Now you can stop it anytime with your custom key!
+
+
+═════════════════════════════════════════════════════════════
