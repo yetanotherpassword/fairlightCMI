@@ -2,7 +2,19 @@
 
 Complete setup and launch scripts for the Fairlight CMI IIx emulator using MAME.
 
+## 🚀 First Time Here?
+
+**→ Read [COMPLETE_BEGINNER_GUIDE.md](COMPLETE_BEGINNER_GUIDE.md) for step-by-step instructions!**
+
+That guide tells you:
+- Where to download MAME source code
+- Where to get ROM files
+- Where to get disk images
+- How to compile and run everything
+
 ## Quick Start
+
+**Already have everything set up?**
 
 ### Linux
 

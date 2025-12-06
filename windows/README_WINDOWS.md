@@ -2,7 +2,19 @@
 
 Complete setup and launch scripts for the Fairlight CMI IIx emulator on Windows using MAME.
 
+## 🚀 First Time Here?
+
+**→ Read [SETUP_WINDOWS.txt](SETUP_WINDOWS.txt) for complete step-by-step instructions!**
+
+That guide tells you:
+- Where to download the Windows executable
+- Where to get ROM files
+- Where to get disk images
+- How to configure and run everything
+
 ## Quick Start
+
+**Already have everything set up?**
 
 1. **Download and extract** the pre-compiled MAME CMI build for Windows
 2. **Place ROM files** in the `roms` folder
@@ -33,11 +45,26 @@ OR run `stop-fairlight.bat`
 
 ### 1. Get Pre-compiled MAME CMI
 
+**Option A: Download Pre-built** (Easiest)
+
 Download from: https://github.com/davide-ciraolo/mame-cmi2x-fairlight/releases
 
-Or compile yourself (requires MinGW-w64, see MAME documentation).
-
 Extract to get `cmi.exe` and place it in this `windows` directory.
+
+**Option B: Build on Linux** (If you have the Linux source)
+
+If you're on Linux with the MAME source already, you can cross-compile for Windows:
+
+```bash
+cd windows/
+./build-windows-version.sh
+```
+
+This uses MinGW to build `cmi.exe` on Linux. See [BUILD_WINDOWS_ON_LINUX.md](BUILD_WINDOWS_ON_LINUX.md) for details.
+
+**Option C: Compile on Windows** (Advanced)
+
+Requires MinGW-w64 on Windows. See MAME documentation.
 
 ### 2. Get ROM Files
 

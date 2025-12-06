@@ -1,3 +1,6 @@
+# MAME source (users download separately - 2GB+)
+mame-cmi2x-fairlight/
+
 # MAME build artifacts
 mame-cmi2x-fairlight/obj/
 mame-cmi2x-fairlight/build/
