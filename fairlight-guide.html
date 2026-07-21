@@ -1,0 +1,825 @@
+<title>Fairlight CMI IIx — Session Guide</title>
+<style>
+  :root {
+    --bg: #F5F6F1;
+    --panel: #FFFFFF;
+    --panel-2: #EEF1EA;
+    --ink: #202722;
+    --muted: #5C685E;
+    --line: #D8DED6;
+    --accent: #1F7A3D;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E3F0E4;
+    --current: #B07514;
+    --current-soft: #F6ECD9;
+    --danger: #A33B2E;
+    --danger-soft: #F6E3DF;
+    --code-bg: #10160F;
+    --code-ink: #9FD9A8;
+    --shadow: 0 1px 3px rgba(24, 34, 25, 0.08);
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0C110D;
+      --panel: #131A14;
+      --panel-2: #182119;
+      --ink: #D9E6D6;
+      --muted: #8CA08D;
+      --line: #263127;
+      --accent: #54D983;
+      --accent-ink: #0C110D;
+      --accent-soft: #16281B;
+      --current: #E4B25E;
+      --current-soft: #2A2214;
+      --danger: #E07B62;
+      --danger-soft: #2E1B16;
+      --code-bg: #0A0F0A;
+      --code-ink: #8FD49A;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F5F6F1; --panel: #FFFFFF; --panel-2: #EEF1EA; --ink: #202722;
+    --muted: #5C685E; --line: #D8DED6; --accent: #1F7A3D; --accent-ink: #FFFFFF;
+    --accent-soft: #E3F0E4; --current: #B07514; --current-soft: #F6ECD9;
+    --danger: #A33B2E; --danger-soft: #F6E3DF; --code-bg: #10160F; --code-ink: #9FD9A8;
+    --shadow: 0 1px 3px rgba(24, 34, 25, 0.08);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C110D; --panel: #131A14; --panel-2: #182119; --ink: #D9E6D6;
+    --muted: #8CA08D; --line: #263127; --accent: #54D983; --accent-ink: #0C110D;
+    --accent-soft: #16281B; --current: #E4B25E; --current-soft: #2A2214;
+    --danger: #E07B62; --danger-soft: #2E1B16; --code-bg: #0A0F0A; --code-ink: #8FD49A;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 96px; }
+
+  /* ---------- header ---------- */
+  header.top {
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 20px; }
+
+  .progress-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .progress-track {
+    flex: 1; min-width: 200px; height: 8px; border-radius: 4px;
+    background: var(--panel-2); border: 1px solid var(--line); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+  .progress-label {
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .reset-btn {
+    font-family: var(--mono); font-size: 12px;
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    border-radius: 4px; padding: 5px 12px; cursor: pointer;
+  }
+  .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+  .reset-btn:focus-visible, .rail-node:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ---------- flow rail ---------- */
+  nav.rail { position: sticky; top: 20px; }
+  @media (max-width: 800px) {
+    nav.rail { position: static; overflow-x: auto; padding-bottom: 4px; }
+    .rail-list { display: flex; gap: 4px; }
+    .rail-node { min-width: 150px; }
+    .rail-node::before, .rail-node::after { display: none !important; }
+  }
+  .rail-title {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 12px;
+  }
+  .rail-list { list-style: none; margin: 0; padding: 0; }
+  .rail-node {
+    position: relative;
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; text-align: left;
+    background: none; border: none; cursor: pointer;
+    color: var(--muted);
+    font-family: var(--mono); font-size: 13px; line-height: 1.35;
+    padding: 9px 8px 9px 4px; border-radius: 6px;
+  }
+  .rail-node:hover { background: var(--panel-2); }
+  .rail-node .dot {
+    flex: none; width: 18px; height: 18px; margin-top: 1px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    display: grid; place-items: center;
+    font-size: 10px; color: var(--accent-ink);
+    position: relative; z-index: 1;
+  }
+  /* connector line between nodes */
+  .rail-node::after {
+    content: ""; position: absolute;
+    left: 12px; top: 30px; bottom: -10px;
+    width: 2px; background: var(--line);
+  }
+  .rail-list li:last-child .rail-node::after { display: none; }
+
+  .rail-node.done { color: var(--ink); }
+  .rail-node.done .dot { border-color: var(--accent); background: var(--accent); }
+  .rail-node.done .dot::before { content: "✓"; font-weight: 700; }
+  .rail-node.done::after { background: var(--accent); }
+
+  .rail-node.current { color: var(--ink); background: var(--current-soft); }
+  .rail-node.current .dot { border-color: var(--current); background: var(--current); }
+  .rail-node.current .dot::before { content: "▸"; color: var(--accent-ink); }
+  .rail-node .sub { display: block; font-size: 11px; color: var(--muted); font-family: var(--sans); }
+
+  /* ---------- phase cards ---------- */
+  section.phase {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 24px 26px;
+    margin-bottom: 28px;
+    scroll-margin-top: 16px;
+  }
+  section.phase.current-phase { border-color: var(--current); }
+  section.phase.done-phase { border-color: var(--accent); }
+
+  .phase-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+  .phase-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 8px; border-radius: 3px;
+  }
+  .phase-status {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-left: auto;
+  }
+  section.phase.current-phase .phase-status { color: var(--current); }
+  section.phase.done-phase .phase-status { color: var(--accent); }
+  h2 {
+    font-family: var(--mono); font-size: 20px; font-weight: 600;
+    margin: 0; text-wrap: balance;
+  }
+  .phase > p.intro { color: var(--muted); margin: 8px 0 18px; max-width: 68ch; }
+
+  /* ---------- checklist ---------- */
+  ul.checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    display: grid; grid-template-columns: 24px 1fr; gap: 12px;
+    padding: 10px 12px; border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .step:hover { background: var(--panel-2); }
+  .step input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none;
+    width: 20px; height: 20px; margin: 2px 0 0;
+    border: 2px solid var(--line); border-radius: 4px;
+    background: var(--panel); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .step input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+  .step input[type="checkbox"]:checked::before {
+    content: "✓"; color: var(--accent-ink); font-size: 13px; font-weight: 700;
+  }
+  .step label { cursor: pointer; }
+  .step.checked label > .step-title { color: var(--muted); }
+  .step-title { font-weight: 600; }
+  .step-detail { color: var(--muted); font-size: 14.5px; margin-top: 2px; max-width: 66ch; }
+  .step-detail p { margin: 6px 0; }
+
+  /* ---------- inline pieces ---------- */
+  kbd {
+    font-family: var(--mono); font-size: 12.5px;
+    background: var(--panel-2); color: var(--ink);
+    border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+  }
+  code {
+    font-family: var(--mono); font-size: 13.5px;
+    background: var(--panel-2); border-radius: 3px; padding: 1px 5px;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-ink);
+    font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    border-radius: 8px; padding: 14px 16px; margin: 10px 0;
+    overflow-x: auto;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+  .callout {
+    border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 6px; padding: 12px 16px; margin: 14px 0;
+    font-size: 14.5px;
+  }
+  .callout.warn { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.tip  { border-left-color: var(--current); background: var(--current-soft); }
+  .callout strong { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  details {
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0; background: var(--panel);
+  }
+  details summary {
+    cursor: pointer; font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+    color: var(--accent);
+  }
+  details[open] summary { margin-bottom: 8px; }
+
+  /* ---------- famous sounds cards ---------- */
+  .sound-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 16px; }
+  .sound-card {
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel); padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .sound-card .disk-chip {
+    align-self: flex-start;
+    font-family: var(--mono); font-size: 12px;
+    background: var(--code-bg); color: var(--code-ink);
+    border-radius: 3px; padding: 2px 8px;
+  }
+  .sound-card h3 { margin: 0; font-size: 15.5px; font-family: var(--mono); }
+  .sound-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .sound-card .played {
+    display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted); cursor: pointer;
+  }
+  .sound-card .played input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .sound-card.checked-card { border-color: var(--accent); }
+  .sound-card.checked-card .played { color: var(--accent); }
+
+  .footnote { color: var(--muted); font-size: 13px; margin-top: 32px; max-width: 70ch; }
+  .path-note { font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Fairlight CMI Series IIx · MAME emulation · acampton@Z790</p>
+    <h1>Session Guide: from silence to Page&nbsp;R</h1>
+    <p class="lede">
+      A checklist that walks the machine from a cold build to loading voices, playing the
+      famous library sounds, and sequencing on Page&nbsp;R. Tick each step as you do it —
+      progress is saved in this browser, and the flow rail on the left tracks where you are.
+    </p>
+    <div class="progress-row">
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressLabel">0 / 0 steps</span>
+      <button class="reset-btn" id="resetBtn" type="button">Reset progress</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Session phases">
+      <p class="rail-title">Signal path</p>
+      <ul class="rail-list" id="railList"></ul>
+    </nav>
+
+    <main id="phases">
+
+      <!-- ══════════════ PHASE 0 ══════════════ -->
+      <section class="phase" data-phase="p0" id="phase-p0">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 0</span>
+          <h2>Build the emulator</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">
+          Your disk images are already in place (<span class="path-note">~/fairlight_disks/disks/IMD/IIx_disks/</span>),
+          but the MAME fork and ROMs aren't downloaded yet — that's why nothing has made sound so far.
+          This phase gets you a working <code>cmi</code> binary.
+        </p>
+        <ul class="checklist">
+          <li class="step" data-step="p0-deps">
+            <input type="checkbox" id="p0-deps">
+            <label for="p0-deps">
+              <span class="step-title">Install build dependencies</span>
+              <div class="step-detail">
+<pre><code>sudo apt-get install -y build-essential git libsdl2-dev libsdl2-ttf-dev \
+    libfontconfig-dev libpulse-dev libasound2-dev libxinerama-dev \
+    libxi-dev qtbase5-dev libxrandr-dev python3 unzip wget</code></pre>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p0-download">
+            <input type="checkbox" id="p0-download">
+            <label for="p0-download">
+              <span class="step-title">Download MAME source + ROMs</span>
+              <div class="step-detail">
+                <p>Run <code>./download-everything.sh</code> from the repo. It clones the
+                <code>mame-cmi2x-fairlight</code> fork (~2&nbsp;GB) and fetches the three ROMs
+                (<code>cmi2x.zip</code>, <code>cmi_ankbd.zip</code>, <code>cmi_mkbd.zip</code>).
+                It will skip the disk images since you already have them.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p0-compile">
+            <input type="checkbox" id="p0-compile">
+            <label for="p0-compile">
+              <span class="step-title">Compile the CMI target (5–15 min)</span>
+              <div class="step-detail">
+<pre><code>cd mame-cmi2x-fairlight
+make SUBTARGET=cmi SOURCES=src/mame/fairlight/cmi.cpp \
+    -j$(nproc) NOWERROR=1 ARCHOPTS="-march=native"</code></pre>
+                <details>
+                  <summary>Build errors mentioning cstdint / uint types?</summary>
+                  <p>Apply the GCC&nbsp;13 header fixes first, then re-run make:</p>
+<pre><code>sed -i '11i #include &lt;cstdint&gt;' src/osd/modules/monitor/monitor_module.h
+sed -i '17i #include &lt;cstdint&gt;' src/frontend/mame/ui/slider.h</code></pre>
+                </details>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p0-roms">
+            <input type="checkbox" id="p0-roms">
+            <label for="p0-roms">
+              <span class="step-title">Put ROMs where the binary looks</span>
+              <div class="step-detail">
+                <p>The three ROM zips belong in <code>mame-cmi2x-fairlight/roms/</code>. Verify with
+                <code>./cmi -verifyroms cmi2x</code> from that directory.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p0-audio">
+            <input type="checkbox" id="p0-audio">
+            <label for="p0-audio">
+              <span class="step-title">Audio smoke test — hear a sound outside the emulator</span>
+              <div class="step-detail">
+                <p><code>paplay /usr/share/sounds/alsa/Front_Center.wav</code> — you should hear a
+                voice say "front center" from your default output (currently the X37 USB headset).</p>
+                <div class="callout tip"><strong>Heads-up</strong> — the headset sink is at 50% volume
+                (−18&nbsp;dB). Raise it in Settings → Sound or with
+                <code>pactl set-sink-volume @DEFAULT_SINK@ 75%</code> if the test is quiet.</div>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 1 ══════════════ -->
+      <section class="phase" data-phase="p1" id="phase-p1">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 1</span>
+          <h2>Preflight &amp; launch</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">The emulator grabs your mouse and mostly ignores ESC — set up your escape route <em>before</em> you launch.</p>
+        <ul class="checklist">
+          <li class="step" data-step="p1-terms">
+            <input type="checkbox" id="p1-terms">
+            <label for="p1-terms">
+              <span class="step-title">Open two terminals, side by side</span>
+              <div class="step-detail">
+                <p>Terminal 1 launches; Terminal 2 stays visible with <code>./stop-fairlight.sh</code>
+                pre-typed. Optional but worth it: bind <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd>
+                to <code>pkill -9 cmi</code> in Settings → Keyboard → Custom Shortcuts.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p1-launch">
+            <input type="checkbox" id="p1-launch">
+            <label for="p1-launch">
+              <span class="step-title">Launch: <code>./launch-fairlight.sh</code></span>
+              <div class="step-detail">
+                <p>Boots with <code>SYSV19.IMD</code> (system, drive 1) and <code>STRINGS4.IMD</code>
+                (voices, drive 2) in a 2400×1800 window, SDL audio, OpenGL video.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p1-boot">
+            <input type="checkbox" id="p1-boot">
+            <label for="p1-boot">
+              <span class="step-title">Wait 30–60 s for the green boot screen</span>
+              <div class="step-detail">
+                <p>A black screen at first is normal — the IIx is genuinely loading its OS from a
+                floppy image. When the index page appears, you're booted.</p>
+                <div class="callout warn"><strong>Exit route</strong> — ESC and the window close button
+                don't work. <kbd>Alt</kbd>+<kbd>Tab</kbd> away, then run
+                <code>./stop-fairlight.sh</code> (or <code>pkill -9 cmi</code>) in Terminal 2.</div>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 2 ══════════════ -->
+      <section class="phase" data-phase="p2" id="phase-p2">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 2</span>
+          <h2>First contact — the light pen</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">
+          The real CMI was driven by a light pen on its green CRT. Your mouse plays that role:
+          hovering over on-screen items and clicking selects them, exactly like touching the pen to glass.
+        </p>
+        <ul class="checklist">
+          <li class="step" data-step="p2-capture">
+            <input type="checkbox" id="p2-capture">
+            <label for="p2-capture">
+              <span class="step-title">Click inside the window to capture the mouse</span>
+              <div class="step-detail"><p>Once captured, the pointer stays in the window — that's your
+              light pen. <kbd>Alt</kbd>+<kbd>Tab</kbd> releases it.</p></div>
+            </label>
+          </li>
+          <li class="step" data-step="p2-index">
+            <input type="checkbox" id="p2-index">
+            <label for="p2-index">
+              <span class="step-title">Explore the index (Page 1)</span>
+              <div class="step-detail">
+                <p>The index lists the CMI's "pages" — its whole OS is organized this way. Click a page name
+                with the pen to enter it; the ones you'll live in:</p>
+                <p><code>Page 2</code> disk control (load/save) · <code>Page 3</code> keyboard &amp; register setup ·
+                <code>Page 7</code> envelope/loop controls · <code>Page D</code> waveform display ·
+                <code>Page R</code> the real-time sequencer.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p2-keys">
+            <input type="checkbox" id="p2-keys">
+            <label for="p2-keys">
+              <span class="step-title">Try the function keys</span>
+              <div class="step-detail">
+                <p><kbd>F1</kbd> HOME · <kbd>F2</kbd> SET · <kbd>F3</kbd> ADD · <kbd>F4</kbd> SUB ·
+                <kbd>F5</kbd> CLEAR — plus arrows to navigate, <kbd>Enter</kbd> to confirm, and
+                A–Z/0–9 as the CMI's alphanumeric keyboard.</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 3 ══════════════ -->
+      <section class="phase" data-phase="p3" id="phase-p3">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 3</span>
+          <h2>Load a voice from disk</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">
+          "Voices" (.VC files) are the CMI's sampled instruments. STRINGS4 is already in drive 2
+          at launch — start there, then swap disks without rebooting.
+        </p>
+        <ul class="checklist">
+          <li class="step" data-step="p3-page2">
+            <input type="checkbox" id="p3-page2">
+            <label for="p3-page2">
+              <span class="step-title">Go to Page 2 and list the disk</span>
+              <div class="step-detail"><p>Page 2 shows the contents of the drive-2 disk — a list of voice
+              files. This is the CMI's file manager.</p></div>
+            </label>
+          </li>
+          <li class="step" data-step="p3-load">
+            <input type="checkbox" id="p3-load">
+            <label for="p3-load">
+              <span class="step-title">Load a voice into a register</span>
+              <div class="step-detail">
+                <p>Select a voice with the light pen and load it (registers A–H hold loaded voices).
+                The floppy drive will "seek" for several seconds — the emulation runs at
+                authentic 1982 disk speed. Patience is period-correct.</p>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p3-swap">
+            <input type="checkbox" id="p3-swap">
+            <label for="p3-swap">
+              <span class="step-title">Swap in a different library disk (no reboot)</span>
+              <div class="step-detail">
+                <p><kbd>Tab</kbd> → <em>File Manager / floppy controls</em> → <code>flop2</code> →
+                <em>Load…</em> → browse to
+                <span class="path-note">~/fairlight_disks/disks/IMD/IIx_disks/IIx&nbsp;Library/</span>
+                → pick a disk → <kbd>Tab</kbd> to close. Then reload the catalog on Page 2.</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 4 ══════════════ -->
+      <section class="phase" data-phase="p4" id="phase-p4">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 4</span>
+          <h2>Make it sing</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">The moment of truth: notes out of the speakers.</p>
+        <ul class="checklist">
+          <li class="step" data-step="p4-input">
+            <input type="checkbox" id="p4-input">
+            <label for="p4-input">
+              <span class="step-title">Find the music-keyboard mapping</span>
+              <div class="step-detail">
+                <p>The IIx's piano keyboard is emulated as a separate device. Press <kbd>Tab</kbd> →
+                <em>Input (this Machine)</em> and look for the music keyboard entries to see (or remap)
+                which PC keys play notes.</p>
+                <details>
+                  <summary>Got a MIDI controller? Even better.</summary>
+                  <p>List devices with <code>./cmi -listmidi</code>, then add
+                  <code>-midiin1 "Your Device Name"</code> to the launch command in
+                  <code>launch-fairlight.sh</code>. The setup script's menu option 5 does the discovery for you.</p>
+                </details>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p4-note">
+            <input type="checkbox" id="p4-note">
+            <label for="p4-note">
+              <span class="step-title">Play a note — hear the Fairlight</span>
+              <div class="step-detail">
+                <p>That slightly gritty, 8-bit-adjacent character is the authentic sound —
+                the IIx plays back at up to ~32&nbsp;kHz with period converters.</p>
+                <div class="callout"><strong>If silent</strong> — nudge MAME volume with <kbd>=</kbd>
+                (and <kbd>-</kbd> to lower), or <kbd>Tab</kbd> → <em>Slider Controls</em> → Master Volume.
+                If still silent, jump to the troubleshooting notes at the bottom of this page.</div>
+              </div>
+            </label>
+          </li>
+          <li class="step" data-step="p4-shape">
+            <input type="checkbox" id="p4-shape">
+            <label for="p4-shape">
+              <span class="step-title">Shape the sound</span>
+              <div class="step-detail">
+                <p>Page 7 for envelope, level and looping; Page D to see the waveform the way 1982 saw it.
+                If you're feeling brave, Pages 4–6 do additive synthesis and hand-drawn waveforms —
+                the CMI was a synthesizer before it was famous as a sampler.</p>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 5 ══════════════ -->
+      <section class="phase" data-phase="p5" id="phase-p5">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 5</span>
+          <h2>Page R — the sequencer that changed pop</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">
+          Page&nbsp;R ("Real-time composer") was the IIx's killer feature — the pattern grid that
+          Trevor Horn and Art of Noise built records on, and arguably the ancestor of every
+          DAW piano-roll you've ever used.
+        </p>
+        <ul class="checklist">
+          <li class="step" data-step="p5-open">
+            <input type="checkbox" id="p5-open">
+            <label for="p5-open">
+              <span class="step-title">Open Page R with a voice loaded</span>
+              <div class="step-detail"><p>You'll see the pattern grid: bars across, note events in rows,
+              everything editable with the light pen.</p></div>
+            </label>
+          </li>
+          <li class="step" data-step="p5-record">
+            <input type="checkbox" id="p5-record">
+            <label for="p5-record">
+              <span class="step-title">Record a looping pattern</span>
+              <div class="step-detail"><p>Start the transport and play notes — they land on the grid,
+              quantized in real time, and loop back at you. This exact workflow is how
+              "Close (to the Edit)" got made.</p></div>
+            </label>
+          </li>
+          <li class="step" data-step="p5-edit">
+            <input type="checkbox" id="p5-edit">
+            <label for="p5-edit">
+              <span class="step-title">Edit notes with the pen</span>
+              <div class="step-detail"><p>Click events on the grid to move, delete or re-pitch them.
+              Try layering a DRUMS1 pattern under a BRASS1 stab — instant 1984.</p></div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ PHASE 6 ══════════════ -->
+      <section class="phase" data-phase="p6" id="phase-p6">
+        <div class="phase-head">
+          <span class="phase-tag">Phase 6</span>
+          <h2>The famous-sounds tour</h2>
+          <span class="phase-status" data-status></span>
+        </div>
+        <p class="intro">
+          Disks from your own collection, matched to the records that made them legendary.
+          Load each via Phase 3's disk-swap and tick it off when you've played it.
+          (Artist associations are the commonly credited ones — part of the fun is verifying them by ear.)
+        </p>
+        <div class="sound-grid" id="soundGrid">
+
+          <div class="sound-card" data-step="p6-orch">
+            <span class="disk-chip">Jeff Disks/ORCH1.IMD</span>
+            <h3>The orchestra hit</h3>
+            <p>Home of ORCH-style stabs — a sliced Stravinsky <em>Firebird</em> chord. Afrika Bambaataa's
+            "Planet Rock", Yes's "Owner of a Lonely Heart" era, and a thousand 80s records. The single most
+            famous sample of the decade.</p>
+            <label class="played"><input type="checkbox" id="p6-orch"> Played it</label>
+          </div>
+
+          <div class="sound-card" data-step="p6-voices">
+            <span class="disk-chip">IIx Library/VOICES.IMD</span>
+            <h3>The breathy vocals</h3>
+            <p>The "ARR"/vocal-syllable family — the eerie breathy voices all over Kate Bush's
+            <em>The Dreaming</em> and <em>Hounds of Love</em>. She was one of the first CMI owners in the UK.</p>
+            <label class="played"><input type="checkbox" id="p6-voices"> Played it</label>
+          </div>
+
+          <div class="sound-card" data-step="p6-pg">
+            <span class="disk-chip">Jeff Disks/PG_PERC.IMD + PG_SAX.IMD</span>
+            <h3>Peter Gabriel's disks</h3>
+            <p>PG-prefixed percussion and sax — Gabriel co-founded the UK Fairlight distributorship and
+            built <em>Peter Gabriel III/IV</em> ("Shock the Monkey") around CMI textures. These are the
+            deep cuts of your collection.</p>
+            <label class="played"><input type="checkbox" id="p6-pg"> Played it</label>
+          </div>
+
+          <div class="sound-card" data-step="p6-strings">
+            <span class="disk-chip">IIx Library/STRINGS4.IMD</span>
+            <h3>The string machines</h3>
+            <p>Already in your drive at boot. Sampled string sections — the lush swells behind
+            Jan Hammer's and Herbie Hancock's CMI-era work, and half of 80s film scoring.</p>
+            <label class="played"><input type="checkbox" id="p6-strings"> Played it</label>
+          </div>
+
+          <div class="sound-card" data-step="p6-drums">
+            <span class="disk-chip">Jeff Disks/LINNDRUM.IMD + DMX.IMD</span>
+            <h3>Drum machines inside the sampler</h3>
+            <p>Sampled LinnDrum and Oberheim DMX kits — the two beatboxes that powered 80s pop, ready to
+            sequence on Page&nbsp;R. Also try DRUMSETS.IMD and DRUMS1.IMD.</p>
+            <label class="played"><input type="checkbox" id="p6-drums"> Played it</label>
+          </div>
+
+          <div class="sound-card" data-step="p6-choral">
+            <span class="disk-chip">IIx Library/CHORAL.IMD + BELLS.IMD</span>
+            <h3>Choirs &amp; bells</h3>
+            <p>Airy choir pads and metallic bells — the glassy, haunted textures of Art of Noise and
+            Thomas Dolby records. WEATHER.IMD and the EFFECTS disks are the sound-design rabbit hole.</p>
+            <label class="played"><input type="checkbox" id="p6-choral"> Played it</label>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════ troubleshooting ══════════════ -->
+      <details id="troubleshoot">
+        <summary>No sound? Work down this chain</summary>
+        <p>The audio path is: <code>cmi</code> (SDL) → PipeWire (PulseAudio compat) → default sink → speakers.
+        Verified working on this machine 22&nbsp;Jul&nbsp;2026 up to the sink stage.</p>
+        <pre><code># 1. Does the OS make sound at all? (should say "front center")
+paplay /usr/share/sounds/alsa/Front_Center.wav
+
+# 2. Is the right output selected & audible?
+pactl get-default-sink
+pactl set-sink-volume @DEFAULT_SINK@ 75%
+
+# 3. Is the emulator's stream reaching PipeWire? (run while cmi is up)
+pactl list sink-inputs | grep -E "application.name|Volume: front"
+
+# 4. Inside MAME: '=' raises volume; Tab → Slider Controls → Master Volume</code></pre>
+        <p>If step 3 shows no sink-input while a note should be sounding, the emulator isn't producing
+        audio — check that a voice is actually loaded into a register (Phase 3) rather than suspecting drivers.</p>
+      </details>
+
+      <p class="footnote">
+        Known emulation limits (upstream): the Curtis SSM2045 analog filter isn't emulated, so sounds are
+        brighter/rawer than a real IIx; the analog sampling card (Page 8 input) and second MIDI keyboard
+        aren't implemented. This page can't observe the emulator directly — the flow advances as you tick
+        steps, and your ticks persist in this browser via localStorage.
+      </p>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORE_KEY = "fairlight-cmi-guide-v1";
+
+  var phases = [
+    { id: "p0", label: "Build the emulator",  sub: "deps · source · compile" },
+    { id: "p1", label: "Preflight & launch",  sub: "two terminals · boot" },
+    { id: "p2", label: "First contact",       sub: "light pen · pages" },
+    { id: "p3", label: "Load a voice",        sub: "Page 2 · disk swap" },
+    { id: "p4", label: "Make it sing",        sub: "notes · envelopes" },
+    { id: "p5", label: "Page R sequencer",    sub: "patterns · loops" },
+    { id: "p6", label: "Famous sounds",       sub: "ORCH · VOICES · PG" }
+  ];
+
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { state = {}; }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+
+  // build rail
+  var railList = document.getElementById("railList");
+  phases.forEach(function (ph) {
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rail-node";
+    btn.setAttribute("data-rail", ph.id);
+    btn.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + ph.label +
+                    '<span class="sub">' + ph.sub + "</span></span>";
+    btn.addEventListener("click", function () {
+      document.getElementById("phase-" + ph.id).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    li.appendChild(btn);
+    railList.appendChild(li);
+  });
+
+  function phaseBoxes(id) {
+    return boxes.filter(function (b) { return b.id.indexOf(id + "-") === 0; });
+  }
+
+  function render() {
+    var total = boxes.length, done = 0;
+    boxes.forEach(function (b) {
+      if (b.checked) done++;
+      var stepEl = b.closest(".step");
+      if (stepEl) stepEl.classList.toggle("checked", b.checked);
+      var card = b.closest(".sound-card");
+      if (card) card.classList.toggle("checked-card", b.checked);
+    });
+
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = done + " / " + total + " steps · " + pct + "%";
+
+    // phase states: done = all checked; current = first not-done
+    var currentAssigned = false;
+    phases.forEach(function (ph) {
+      var pb = phaseBoxes(ph.id);
+      var allDone = pb.length > 0 && pb.every(function (b) { return b.checked; });
+      var isCurrent = !allDone && !currentAssigned;
+      if (isCurrent) currentAssigned = true;
+
+      var node = document.querySelector('[data-rail="' + ph.id + '"]');
+      node.classList.toggle("done", allDone);
+      node.classList.toggle("current", isCurrent);
+
+      var sec = document.getElementById("phase-" + ph.id);
+      sec.classList.toggle("done-phase", allDone);
+      sec.classList.toggle("current-phase", isCurrent);
+      var status = sec.querySelector("[data-status]");
+      if (status) status.textContent = allDone ? "complete" : (isCurrent ? "◀ you are here" : "upcoming");
+    });
+  }
+
+  boxes.forEach(function (b) {
+    if (state[b.id]) b.checked = true;
+    b.addEventListener("change", function () {
+      state[b.id] = b.checked;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      render();
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!confirm("Clear all progress?")) return;
+    state = {};
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    boxes.forEach(function (b) { b.checked = false; });
+    render();
+  });
+
+  render();
+})();
+</script>
